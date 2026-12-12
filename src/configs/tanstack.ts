@@ -58,14 +58,16 @@ export async function tanstackRouter(
       },
     },
     ...isTypeAware
-      ? [{
-          files: filesTypeAware,
-          ignores: ignoresTypeAware,
-          name: 'setemiojo/tanstack-router/type-aware-rules',
-          rules: {
-            ...typeAwareRules,
+      ? [
+          {
+            files: filesTypeAware,
+            ignores: ignoresTypeAware,
+            name: 'setemiojo/tanstack-router/type-aware-rules',
+            rules: {
+              ...typeAwareRules,
+            },
           },
-        }]
+        ]
       : [],
   ]
 }

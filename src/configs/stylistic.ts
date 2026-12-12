@@ -54,13 +54,8 @@ export async function stylistic(
       rules: {
         ...config.rules,
 
-        ...experimental
-          ? {}
-          : {
-              'setemiojo/consistent-list-newline': 'error',
-            },
-
         'setemiojo/consistent-chaining': 'error',
+        'setemiojo/consistent-list-newline': 'error',
 
         ...(lessOpinionated
           ? {
@@ -69,12 +64,19 @@ export async function stylistic(
           : {
               'setemiojo/curly': 'error',
               'setemiojo/if-newline': 'error',
+              'setemiojo/reasonable-newline': 'error',
               'setemiojo/top-level-function': 'error',
             }
         ),
 
-        'style/generator-star-spacing': ['error', { after: true, before: false }],
-        'style/yield-star-spacing': ['error', { after: true, before: false }],
+        'style/generator-star-spacing': [
+          'error',
+          { after: true, before: false },
+        ],
+        'style/yield-star-spacing': [
+          'error',
+          { after: true, before: false },
+        ],
 
         ...overrides,
       },

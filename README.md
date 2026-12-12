@@ -16,7 +16,7 @@
   - Single quotes, no semi
   - Using [ESLint Stylistic](https://github.com/eslint-stylistic/eslint-stylistic)
 - Respects `.gitignore` by default
-- Requires ESLint v9.10.0+
+- Requires ESLint v10.4.0 or later in the v10 series
 
 > [!WARNING]
 > This is a **personal, opinionated config**. Changes might not work for every project, so review the changes whenever you update. If you need complete control over the rules, consider maintaining your own fork.
@@ -579,7 +579,10 @@ export default setemiojo()
     'setemiojo/stylistic/rules',
     {
       rules: {
-        'style/generator-star-spacing': ['error', { after: true, before: false }],
+        'style/generator-star-spacing': [
+          'error',
+          { after: true, before: false }
+        ],
       }
     }
   )
@@ -930,6 +933,38 @@ async function foo(msg: string): void {
 
 The command comments are usually one-off and will be removed along with the transformation.
 
+### Different Project Types in a Monorepo
+
+`type` is an option for the `setemiojo()` factory, rather than a property of an ESLint
+flat config or a composer override. To share an application config with library
+packages, keep `type: 'app'` and add a file-scoped rule override for the libraries:
+
+```js
+// eslint.config.js
+import setemiojo from '@setemiojo/eslint-config'
+
+export default setemiojo(
+  { type: 'app' },
+  {
+    files: ['packages/libs/**/*.?([cm])ts', 'packages/libs/**/*.?([cm])tsx'],
+    rules: {
+      'ts/explicit-function-return-type': [
+        'error',
+        {
+          allowExpressions: true,
+          allowHigherOrderFunctions: true,
+          allowIIFEs: true,
+        },
+      ],
+    },
+  },
+)
+```
+
+This requires explicit function return types in the selected library files while
+preserving the application behavior elsewhere. Adjust the library paths to match
+your workspace.
+
 ### Type Aware Rules
 
 You can optionally enable the [type aware rules](https://typescript-eslint.io/linting/typed-linting/) by passing the options object to the `typescript` config:
@@ -941,6 +976,25 @@ import setemiojo from '@setemiojo/eslint-config'
 export default setemiojo({
   typescript: {
     tsconfigPath: 'tsconfig.json',
+  },
+})
+```
+
+Type aware rules apply to TypeScript and TSX files by default, using
+`['**/*.?([cm])ts', '**/*.?([cm])tsx']`. Vue files are excluded by default because
+type aware linting can substantially increase lint time. To opt in for Vue files,
+enable Vue support and include them in `filesTypeAware` while retaining the
+TypeScript and TSX patterns:
+
+```js
+// eslint.config.js
+import setemiojo from '@setemiojo/eslint-config'
+
+export default setemiojo({
+  vue: true,
+  typescript: {
+    tsconfigPath: 'tsconfig.json',
+    filesTypeAware: ['**/*.?([cm])ts', '**/*.?([cm])tsx', '**/*.vue'],
   },
 })
 ```

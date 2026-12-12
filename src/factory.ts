@@ -138,28 +138,41 @@ export function setemiojo(
       ? options.stylistic
       : {}
 
-  if (stylisticOptions && !('jsx' in stylisticOptions))
-    stylisticOptions.jsx = typeof enableJsx === 'object' ? true : enableJsx
+  if (stylisticOptions && !('jsx' in stylisticOptions)) {
+    stylisticOptions.jsx = typeof enableJsx === 'object'
+      ? true
+      : enableJsx
+  }
 
   const configs: Awaitable<TypedFlatConfigItem[]>[] = []
 
   if (enableGitignore) {
     if (typeof enableGitignore !== 'boolean') {
-      configs.push(interopDefault(import('eslint-config-flat-gitignore')).then(r => [r({
-        name: 'setemiojo/gitignore',
-        ...enableGitignore,
-      })]))
+      configs.push(
+        interopDefault(import('eslint-config-flat-gitignore')).then(r => [
+          r({
+            name: 'setemiojo/gitignore',
+            ...enableGitignore,
+          }),
+        ]),
+      )
     }
     else {
-      configs.push(interopDefault(import('eslint-config-flat-gitignore')).then(r => [r({
-        name: 'setemiojo/gitignore',
-        strict: false,
-      })]))
+      configs.push(
+        interopDefault(import('eslint-config-flat-gitignore')).then(r => [
+          r({
+            name: 'setemiojo/gitignore',
+            strict: false,
+          }),
+        ]),
+      )
     }
   }
 
   const typescriptOptions = resolveSubOptions(options, 'typescript')
-  const tsconfigPath = 'tsconfigPath' in typescriptOptions ? typescriptOptions.tsconfigPath : undefined
+  const tsconfigPath = 'tsconfigPath' in typescriptOptions
+    ? typescriptOptions.tsconfigPath
+    : undefined
 
   // Base configs
   configs.push(
@@ -207,14 +220,18 @@ export function setemiojo(
     configs.push(
       e18e({
         isInEditor,
-        ...enableE18e === true ? {} : enableE18e,
+        ...enableE18e === true
+          ? {}
+          : enableE18e,
       }),
     )
   }
 
   if (enableUnicorn) {
     configs.push(
-      unicorn(enableUnicorn === true ? {} : enableUnicorn),
+      unicorn(enableUnicorn === true
+        ? {}
+        : enableUnicorn),
     )
   }
 
@@ -224,7 +241,9 @@ export function setemiojo(
 
   if (enableJsx) {
     configs.push(
-      jsx(enableJsx === true ? {} : enableJsx),
+      jsx(enableJsx === true
+        ? {}
+        : enableJsx),
     )
   }
 
@@ -262,7 +281,9 @@ export function setemiojo(
 
   if (enableRegexp) {
     configs.push(
-      regexp(typeof enableRegexp === 'boolean' ? {} : enableRegexp),
+      regexp(typeof enableRegexp === 'boolean'
+        ? {}
+        : enableRegexp),
     )
   }
 
@@ -412,7 +433,9 @@ export function setemiojo(
     configs.push(
       formatters(
         options.formatters,
-        typeof stylisticOptions === 'boolean' ? {} : stylisticOptions,
+        typeof stylisticOptions === 'boolean'
+          ? {}
+          : stylisticOptions,
       ),
     )
   }

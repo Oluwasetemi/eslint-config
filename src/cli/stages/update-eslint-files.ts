@@ -22,7 +22,9 @@ export async function updateEslintFiles(result: PromptResult): Promise<void> {
   const pkgContent = await fsp.readFile(pathPackageJSON, 'utf-8')
   const pkg: { type?: string } = JSON.parse(pkgContent)
 
-  const configFileName = pkg.type === 'module' ? 'eslint.config.js' : 'eslint.config.mjs'
+  const configFileName = pkg.type === 'module'
+    ? 'eslint.config.js'
+    : 'eslint.config.mjs'
   const pathFlatConfig = path.join(cwd, configFileName)
 
   const eslintIgnores: string[] = []
@@ -51,8 +53,12 @@ export async function updateEslintFiles(result: PromptResult): Promise<void> {
   if (result.extra.includes('unocss'))
     configLines.push(`unocss: true,`)
 
-  for (const framework of result.frameworks)
-    configLines.push(`${framework === 'tanstack' ? 'tanstackRouter' : framework}: true,`)
+  for (const framework of result.frameworks) {
+    const option = framework === 'tanstack'
+      ? 'tanstackRouter'
+      : framework
+    configLines.push(`${option}: true,`)
+  }
 
   const mainConfig = configLines.map(i => `  ${i}`).join('\n')
   const additionalConfig: string[] = []
