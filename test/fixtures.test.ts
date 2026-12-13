@@ -2,11 +2,16 @@ import type { OptionsConfig, TypedFlatConfigItem } from '../src/types'
 
 import fs from 'node:fs/promises'
 import { join, resolve } from 'node:path'
+import process from 'node:process'
+import { fileURLToPath } from 'node:url'
+import { bin } from 'eslint/package.json'
 import { x } from 'tinyexec'
 import { glob } from 'tinyglobby'
 
 import { afterAll, beforeAll, it } from 'vitest'
 
+// Resolve once outside the fixture directories, bypassing Windows command shims.
+const eslintCli = fileURLToPath(new URL(bin.eslint, import.meta.resolve('eslint/package.json')))
 const isWindows = process.platform === 'win32'
 const timeout = isWindows ? 300_000 : 60_000
 
@@ -155,7 +160,7 @@ export default setemiojo(
 )
   `)
 
-    await x('npx', ['eslint', '.', '--fix'], {
+    await x(process.execPath, [eslintCli, '.', '--fix'], {
       throwOnError: true,
       nodeOptions: {
         cwd: target,
