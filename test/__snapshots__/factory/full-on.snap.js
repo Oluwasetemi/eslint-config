@@ -663,8 +663,10 @@
       "- style/object-property-newline",
       "style/exp-jsx-props-style",
       "setemiojo/consistent-chaining",
+      "setemiojo/consistent-list-newline",
       "setemiojo/curly",
       "setemiojo/if-newline",
+      "setemiojo/reasonable-newline",
       "setemiojo/top-level-function",
     ],
   },
@@ -1103,21 +1105,16 @@
     ],
   },
   {
-    "ignores": [
-      "**/*.md",
+    "files": [
+      "**/*.?([cm])[jt]s?(x)",
     ],
+    "name": "setemiojo/tanstack-router/setup",
     "plugins": [
       "@tanstack/router",
     ],
     "rules": [
       "@tanstack/router/create-route-property-order",
       "@tanstack/router/route-param-names",
-    ],
-  },
-  {
-    "name": "setemiojo/tanstack-router/setup",
-    "plugins": [
-      "@tanstack/router",
     ],
   },
   {

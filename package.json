@@ -1,9 +1,9 @@
 {
   "name": "@setemiojo/eslint-config",
   "type": "module",
-  "version": "9.5.1",
-  "packageManager": "pnpm@11.25.0",
-  "description": "Oluwasetemi's ESLint config",
+  "version": "10.0.0",
+  "packageManager": "pnpm@12.15.0",
+  "description": "Oluwasetemi's ESLint flat config with auto-fixing for JavaScript, TypeScript, React, TanStack Router and Vue",
   "author": "Oluwasetemi Ojo <setemiojo@gmail.com> (https://github.com/oluwasetemi/)",
   "license": "MIT",
   "homepage": "https://github.com/Oluwasetemi/eslint-config",
@@ -15,7 +15,15 @@
     "url": "https://github.com/Oluwasetemi/eslint-config/issues"
   },
   "keywords": [
-    "eslint-config"
+    "eslint",
+    "eslint-config",
+    "flat-config",
+    "formatting",
+    "javascript",
+    "react",
+    "tanstack-router",
+    "typescript",
+    "vue"
   ],
   "exports": {
     ".": "./dist/index.mjs",
@@ -28,6 +36,9 @@
     "bin",
     "dist"
   ],
+  "engines": {
+    "node": "^22.22.2 || >=24.15.0"
+  },
   "publishConfig": {
     "access": "public"
   },
@@ -46,27 +57,27 @@
     "prepare": "simple-git-hooks && skills-npm"
   },
   "peerDependencies": {
-    "@angular-eslint/eslint-plugin": "^21.1.0",
-    "@angular-eslint/eslint-plugin-template": "^21.1.0",
-    "@angular-eslint/template-parser": "^21.1.0",
+    "@angular-eslint/eslint-plugin": "^21.1.0 || ^22.6.0",
+    "@angular-eslint/eslint-plugin-template": "^21.1.0 || ^22.6.0",
+    "@angular-eslint/template-parser": "^21.1.0 || ^22.6.0",
     "@eslint-react/eslint-plugin": "^5.6.0",
     "@next/eslint-plugin-next": ">=15.0.0",
     "@prettier/plugin-xml": "^3.4.1",
     "@tanstack/eslint-plugin-router": "^1.132.31",
     "@unocss/eslint-plugin": ">=0.50.0",
     "astro-eslint-parser": ">=1.0.2",
-    "eslint": "^9.10.0 || ^10.0.0",
+    "eslint": "^10.4.0",
     "eslint-plugin-astro": ">=1.2.0",
     "eslint-plugin-erasable-syntax-only": "^0.7.1",
     "eslint-plugin-format": ">=0.1.0",
     "eslint-plugin-jsx-a11y": ">=6.10.2",
     "eslint-plugin-react-refresh": "^0.5.0",
     "eslint-plugin-slop": ">=0.1.1",
-    "eslint-plugin-solid": "^0.17.0",
+    "eslint-plugin-solid": "^0.17.0 || ^0.18.1",
     "eslint-plugin-sonarjs": ">=4.0.0",
     "eslint-plugin-svelte": ">=2.35.1",
     "eslint-plugin-vuejs-accessibility": "^2.4.1",
-    "prettier-plugin-astro": "^0.14.0",
+    "prettier-plugin-astro": "^0.14.0 || ^1.1.1",
     "prettier-plugin-slidev": "^1.0.5",
     "svelte-eslint-parser": ">=0.37.0"
   },
@@ -172,6 +183,7 @@
     "globals": "catalog:prod",
     "local-pkg": "catalog:prod",
     "parse-gitignore": "catalog:prod",
+    "semver": "catalog:prod",
     "toml-eslint-parser": "catalog:prod",
     "vue-eslint-parser": "catalog:prod",
     "yaml-eslint-parser": "catalog:prod"
@@ -190,6 +202,7 @@
     "@tanstack/eslint-plugin-router": "catalog:peer",
     "@types/eslint-plugin-jsx-a11y": "catalog:dev",
     "@types/node": "catalog:dev",
+    "@types/semver": "catalog:dev",
     "@unocss/eslint-plugin": "catalog:peer",
     "astro-eslint-parser": "catalog:peer",
     "baseline-browser-mapping": "catalog:dev",
@@ -232,7 +245,7 @@
     "@typescript-eslint/utils": "catalog:peer",
     "chokidar": "catalog:dev",
     "eslint": "catalog:peer",
-    "semver": "catalog:dev",
+    "semver": "catalog:prod",
     "synckit": "catalog:dev",
     "tsx": "catalog:dev"
   },

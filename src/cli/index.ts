@@ -16,7 +16,7 @@ const cli = cac('@setemiojo/eslint-config')
 
 cli
   .command('', 'Run the initialization or migration')
-  .option('--yes, -y', 'Skip prompts and use default values', { default: false })
+  .option('--yes, -y', 'Skip prompts and accept required ESLint upgrades', { default: false })
   .option('--template, -t <template>', 'Use the framework template for optimal customization: vue / react / tanstack / svelte / astro / solid / slidev', { type: [] })
   .option('--extra, -e <extra>', 'Use the extra utils: formatter / perfectionist / unocss', { type: [] })
   .action(async (args) => {

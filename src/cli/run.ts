@@ -2,7 +2,6 @@
 import type { ExtraLibrariesOption, FrameworkOption, PromptResult } from './types'
 
 import fs from 'node:fs'
-import path from 'node:path'
 import process from 'node:process'
 import * as p from '@clack/prompts'
 import c from 'ansis'
@@ -12,11 +11,11 @@ import { updateEslintFiles } from './stages/update-eslint-files'
 import { updatePackageJson } from './stages/update-package-json'
 import { updateVscodeSettings } from './stages/update-vscode-settings'
 
-import { isGitClean } from './utils'
+import { isGitClean, shouldSkipPrompts } from './utils'
 
 export interface CliRunOptions {
   /**
-   * Skip prompts and use default values
+   * Skip prompts and accept required ESLint upgrades.
    */
   yes?: boolean
   /**
@@ -30,12 +29,13 @@ export interface CliRunOptions {
 }
 
 export async function run(options: CliRunOptions = {}): Promise<void> {
-  const argSkipPrompt = !!process.env.SKIP_PROMPT || options.yes
+  const argSkipPrompt = shouldSkipPrompts(options.yes, process.env.SKIP_PROMPT)
   const argTemplate = <FrameworkOption[]>options.template?.map(m => m?.trim()).filter(Boolean)
   const argExtra = <ExtraLibrariesOption[]>options.extra?.map(m => m?.trim()).filter(Boolean)
 
-  if (fs.existsSync(path.join(process.cwd(), 'eslint.config.js'))) {
-    p.log.warn(c.yellow`eslint.config.js already exists, migration wizard exited.`)
+  const existingConfig = fs.readdirSync(process.cwd()).find(file => /^eslint\.config\.[cm]?[jt]s$/.test(file))
+  if (existingConfig) {
+    p.log.warn(c.yellow`${existingConfig} already exists, migration wizard exited.`)
     return process.exit(1)
   }
 
@@ -59,12 +59,13 @@ export async function run(options: CliRunOptions = {}): Promise<void> {
         })
       },
       frameworks: ({ results }) => {
-        const isArgTemplateValid = typeof argTemplate === 'string' && !!frameworks.includes(<FrameworkOption>argTemplate)
-
-        if (!results.uncommittedConfirmed || isArgTemplateValid)
+        if (!results.uncommittedConfirmed)
           return
 
-        const message = !isArgTemplateValid && argTemplate
+        if (argTemplate?.length && argTemplate.every(template => frameworks.includes(template)))
+          return Promise.resolve(argTemplate)
+
+        const message = argTemplate
           ? `"${argTemplate}" isn't a valid template. Please choose from below: `
           : 'Select a framework:'
 
@@ -75,12 +76,13 @@ export async function run(options: CliRunOptions = {}): Promise<void> {
         })
       },
       extra: ({ results }) => {
-        const isArgExtraValid = argExtra?.length && argExtra.every(element => extra.includes(<ExtraLibrariesOption>element))
-
-        if (!results.uncommittedConfirmed || isArgExtraValid)
+        if (!results.uncommittedConfirmed)
           return
 
-        const message = !isArgExtraValid && argExtra
+        if (argExtra?.length && argExtra.every(element => extra.includes(element)))
+          return Promise.resolve(argExtra)
+
+        const message = argExtra
           ? `"${argExtra}" isn't a valid extra util. Please choose from below: `
           : 'Select a extra utils:'
 
@@ -111,7 +113,7 @@ export async function run(options: CliRunOptions = {}): Promise<void> {
       return process.exit(1)
   }
 
-  await updatePackageJson(result)
+  await updatePackageJson(result, argSkipPrompt)
   await updateEslintFiles(result)
   await updateVscodeSettings(result)
 
