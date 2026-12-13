@@ -587,13 +587,13 @@ export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType 
   regexp?: boolean | (OptionsRegExp & OptionsOverrides)
 
   /**
-   * Enable react rules.
+   * Enable React rules.
    *
    * Requires installing:
    * - `@eslint-react/eslint-plugin`
    * - `eslint-plugin-react-refresh`
    *
-   * @default true
+   * @default auto-detect based on `react`, `react-dom`, `@tanstack/react-router`, `@tanstack/react-start`, or `@tanstack/start`
    */
   react?: boolean | OptionsReact
 

@@ -13,22 +13,29 @@ import { versionsMap } from '../constants-generated'
 
 type Dependencies = Record<string, string>
 
-async function ensureEslint(deps: Dependencies, skipPrompt: boolean): Promise<void> {
-  const current = deps.eslint
-  if (!current) {
-    deps.eslint = versionsMap.eslint
+async function ensureEslint(dependencies: Dependencies | undefined, devDependencies: Dependencies, skipPrompt: boolean): Promise<void> {
+  if (!dependencies?.eslint && !devDependencies.eslint) {
+    devDependencies.eslint = versionsMap.eslint
     return
   }
 
   const required = peerDependencies.eslint
-  if (!semver.validRange(current)) {
-    p.log.warn(`Cannot verify ESLint "${current}". Make sure it resolves to ${required}.`)
-    return
+  const incompatible: Dependencies[] = []
+  for (const deps of [dependencies, devDependencies]) {
+    if (!deps?.eslint)
+      continue
+    const current = deps.eslint
+    if (!semver.validRange(current)) {
+      p.log.warn(`Cannot verify ESLint "${current}". Make sure it resolves to ${required}.`)
+    }
+    else if (!semver.intersects(current, required)) {
+      p.log.warn(`ESLint ${current} is incompatible with @setemiojo/eslint-config v${version} (requires ${required}).`)
+      incompatible.push(deps)
+    }
   }
-  if (semver.intersects(current, required))
+  if (!incompatible.length)
     return
 
-  p.log.warn(`ESLint ${current} is incompatible with @setemiojo/eslint-config v${version} (requires ${required}).`)
   if (!skipPrompt) {
     const confirm = await p.confirm({
       initialValue: false,
@@ -39,7 +46,8 @@ async function ensureEslint(deps: Dependencies, skipPrompt: boolean): Promise<vo
       process.exit(1)
     }
   }
-  deps.eslint = versionsMap.eslint
+  for (const deps of incompatible)
+    deps.eslint = versionsMap.eslint
 }
 
 export async function updatePackageJson(result: PromptResult, skipPrompt: boolean): Promise<void> {
@@ -48,7 +56,7 @@ export async function updatePackageJson(result: PromptResult, skipPrompt: boolea
   const pkg: { dependencies?: Dependencies, devDependencies?: Dependencies } = JSON.parse(pkgContent)
   const devDependencies = pkg.devDependencies ??= {}
 
-  await ensureEslint(pkg.dependencies?.eslint ? pkg.dependencies : devDependencies, skipPrompt)
+  await ensureEslint(pkg.dependencies, devDependencies, skipPrompt)
   p.log.step(c.cyan`Bumping @setemiojo/eslint-config to v${version}`)
   devDependencies['@setemiojo/eslint-config'] = `^${version}`
 

@@ -1105,21 +1105,16 @@
     ],
   },
   {
-    "ignores": [
-      "**/*.md",
+    "files": [
+      "**/*.?([cm])[jt]s?(x)",
     ],
+    "name": "setemiojo/tanstack-router/setup",
     "plugins": [
       "@tanstack/router",
     ],
     "rules": [
       "@tanstack/router/create-route-property-order",
       "@tanstack/router/route-param-names",
-    ],
-  },
-  {
-    "name": "setemiojo/tanstack-router/setup",
-    "plugins": [
-      "@tanstack/router",
     ],
   },
   {

@@ -37,25 +37,21 @@ export async function tanstackRouter(
     ],
   }
 
-  const [pluginRouter] = await Promise.all([
-    interopDefault(import('@tanstack/eslint-plugin-router')),
-  ] as const)
+  const pluginRouter = await interopDefault(import('@tanstack/eslint-plugin-router'))
 
   return [
-    ...pluginRouter.configs['flat/recommended'],
-    {
-      name: 'setemiojo/tanstack-router/setup',
-      plugins: {
-        '@tanstack/router': pluginRouter,
-      },
-    },
+    // Keep the existing composer target on the preset that registers the plugin.
+    ...pluginRouter.configs['flat/recommended'].map((config, index) => ({
+      ...config,
+      files,
+      name: index === 0
+        ? 'setemiojo/tanstack-router/setup'
+        : `setemiojo/tanstack-router/recommended/${index + 1}`,
+    })),
     {
       files,
       name: 'setemiojo/tanstack-router/rules',
-      rules: {
-        // overrides
-        ...overrides,
-      },
+      rules: overrides,
     },
     ...isTypeAware
       ? [

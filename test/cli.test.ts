@@ -7,6 +7,7 @@ import { x } from 'tinyexec'
 
 import { afterAll, beforeEach, expect, it } from 'vitest'
 import { versionsMap } from '../src/cli/constants-generated'
+import { shouldSkipPrompts } from '../src/cli/utils'
 
 const CLI_PATH = fileURLToPath(new URL('../bin/index.mjs', import.meta.url))
 const genPath = fileURLToPath(new URL(`../.temp/${randomStr()}`, import.meta.url))
@@ -60,6 +61,15 @@ it.each(['js', 'mjs', 'cjs', 'ts', 'mts', 'cts'])('leaves the project untouched 
   expect(await fs.readdir(genPath)).toEqual(files)
 })
 
+it.each(['0', 'false', '', undefined])('does not auto-accept upgrades for SKIP_PROMPT=%s without --yes', (value) => {
+  expect(shouldSkipPrompts(false, value)).toBe(false)
+  expect(shouldSkipPrompts(true, value)).toBe(true)
+})
+
+it.each(['1', 'true'])('accepts upgrades for SKIP_PROMPT=%s', (value) => {
+  expect(shouldSkipPrompts(false, value)).toBe(true)
+})
+
 it.each([
   ['dependencies', '^9.39.0'],
   ['devDependencies', '^9.39.0'],
@@ -76,6 +86,25 @@ it.each([
   expect(pkg[section].eslint).toBe(versionsMap.eslint)
   if (section === 'dependencies')
     expect(pkg.devDependencies.eslint).toBeUndefined()
+})
+
+it.each`
+  prod              | dev           | expectedProd          | expectedDev
+  ${'^9.0.0'}       | ${'10.3.0'}   | ${versionsMap.eslint} | ${versionsMap.eslint}
+  ${'10.4.0'}       | ${'^9.0.0'}   | ${'10.4.0'}           | ${versionsMap.eslint}
+  ${'^9.0.0'}       | ${'^10.17.0'} | ${versionsMap.eslint} | ${'^10.17.0'}
+  ${'catalog:peer'} | ${'^9.0.0'}   | ${'catalog:peer'}     | ${versionsMap.eslint}
+  ${'10.4.0'}       | ${'^10.17.0'} | ${'10.4.0'}           | ${'^10.17.0'}
+`('checks both ESLint entries ($prod and $dev) with SKIP_PROMPT=1', async ({ prod, dev, expectedProd, expectedDev }) => {
+  const manifest = join(genPath, 'package.json')
+  await fs.writeFile(manifest, JSON.stringify({
+    dependencies: { eslint: prod },
+    devDependencies: { eslint: dev },
+  }))
+  await run()
+  const pkg = JSON.parse(await fs.readFile(manifest, 'utf8'))
+  expect(pkg.dependencies.eslint).toBe(expectedProd)
+  expect(pkg.devDependencies.eslint).toBe(expectedDev)
 })
 
 it.each(['10.4.0', '^10.17.0', 'catalog:peer'])('preserves the ESLint specifier %s', async (eslint) => {

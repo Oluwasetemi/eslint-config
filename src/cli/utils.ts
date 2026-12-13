@@ -1,5 +1,9 @@
 import { execSync } from 'node:child_process'
 
+export function shouldSkipPrompts(yes?: boolean, skipPrompt?: string): boolean {
+  return yes === true || skipPrompt === '1' || skipPrompt === 'true'
+}
+
 export function isGitClean(): boolean {
   try {
     execSync('git diff-index --quiet HEAD --')

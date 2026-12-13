@@ -11,11 +11,11 @@ import { updateEslintFiles } from './stages/update-eslint-files'
 import { updatePackageJson } from './stages/update-package-json'
 import { updateVscodeSettings } from './stages/update-vscode-settings'
 
-import { isGitClean } from './utils'
+import { isGitClean, shouldSkipPrompts } from './utils'
 
 export interface CliRunOptions {
   /**
-   * Skip prompts and use default values
+   * Skip prompts and accept required ESLint upgrades.
    */
   yes?: boolean
   /**
@@ -29,7 +29,7 @@ export interface CliRunOptions {
 }
 
 export async function run(options: CliRunOptions = {}): Promise<void> {
-  const argSkipPrompt = !!process.env.SKIP_PROMPT || !!options.yes
+  const argSkipPrompt = shouldSkipPrompts(options.yes, process.env.SKIP_PROMPT)
   const argTemplate = <FrameworkOption[]>options.template?.map(m => m?.trim()).filter(Boolean)
   const argExtra = <ExtraLibrariesOption[]>options.extra?.map(m => m?.trim()).filter(Boolean)
 

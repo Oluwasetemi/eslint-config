@@ -34,7 +34,9 @@ This package provides a CLI tool to help you set up your project or migrate from
 pnpm dlx @setemiojo/eslint-config@latest
 ```
 
-The wizard stops before changing any files if it finds an existing `eslint.config.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, or `.cts` in the project root. It asks before replacing an incompatible ESLint version. `--yes` accepts the change without prompting. For a managed version such as `catalog:`, update ESLint in your workspace catalog yourself.
+The wizard stops before changing any files if it finds an existing `eslint.config.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, or `.cts` in the project root.
+
+It checks ESLint in both `dependencies` and `devDependencies` and asks once before replacing incompatible versions. `--yes`, `SKIP_PROMPT=1`, and `SKIP_PROMPT=true` all skip prompts and **accept required ESLint upgrades**. Setting `SKIP_PROMPT=0` or `SKIP_PROMPT=false` leaves prompts enabled unless you pass `--yes`. For a managed version such as `catalog:`, update ESLint in your workspace catalog yourself.
 
 ### Manual Install
 
