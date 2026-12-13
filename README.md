@@ -16,7 +16,7 @@
   - Single quotes, no semi
   - Using [ESLint Stylistic](https://github.com/eslint-stylistic/eslint-stylistic)
 - Respects `.gitignore` by default
-- Requires ESLint v10.4.0 or later in the v10 series
+- Requires Node.js `^22.22.2 || >=24.15.0` and ESLint `^10.4.0`. [Migrating from v9](#migrating-from-v9-to-v10)?
 
 > [!WARNING]
 > This is a **personal, opinionated config**. Changes might not work for every project, so review the changes whenever you update. If you need complete control over the rules, consider maintaining your own fork.
@@ -34,12 +34,14 @@ This package provides a CLI tool to help you set up your project or migrate from
 pnpm dlx @setemiojo/eslint-config@latest
 ```
 
+The wizard stops before changing any files if it finds an existing `eslint.config.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, or `.cts` in the project root. It asks before replacing an incompatible ESLint version. `--yes` accepts the change without prompting. For a managed version such as `catalog:`, update ESLint in your workspace catalog yourself.
+
 ### Manual Install
 
 If you prefer to set up manually:
 
 ```bash
-pnpm i -D eslint @setemiojo/eslint-config
+pnpm i -D eslint@^10.4.0 @setemiojo/eslint-config
 ```
 
 And create `eslint.config.mjs` in your project root:
@@ -98,6 +100,35 @@ For example:
   }
 }
 ```
+
+## Migrating from v9 to v10
+
+Keep your existing flat config. Upgrade Node.js locally and in CI to `^22.22.2 || >=24.15.0`, then update both packages together:
+
+```bash
+pnpm add -D eslint@^10.4.0 @setemiojo/eslint-config@^10
+pnpm exec eslint .
+```
+
+ESLint 9 is no longer supported. Check the optional plugins you use, too: the wizard now targets `@eslint-react/eslint-plugin` 5.28, `eslint-plugin-solid` 0.18, and `prettier-plugin-astro` 1.1. Optional integrations can have stricter Node.js requirements.
+
+Expect formatting changes when you run `eslint --fix`. `setemiojo/reasonable-newline` now splits complex ternaries and nested lists by default. `setemiojo/consistent-list-newline` also runs with `stylistic.experimental` enabled. Package sorting now places `devEngines` after `engines`. Review the formatting diff separately from code changes.
+
+To turn off only the new newline rule:
+
+```js
+import setemiojo from '@setemiojo/eslint-config'
+
+export default setemiojo({
+  stylistic: {
+    overrides: {
+      'setemiojo/reasonable-newline': 'off',
+    },
+  },
+})
+```
+
+If you use `jsx.a11y`, see the [JSX accessibility compatibility note](#jsx-accessibility) before upgrading.
 
 ## IDE Support (auto fix on save)
 
@@ -690,7 +721,7 @@ npm i -D eslint-plugin-format
 React support is **automatically detected** when you have any of the following packages installed:
 
 - `react` / `react-dom` (standard React)
-- `@tanstack/react-router` / `@tanstack/start` (TanStack Router)
+- `@tanstack/react-router` / `@tanstack/react-start` / `@tanstack/start`
 
 Alternatively, you can explicitly enable it:
 
@@ -707,7 +738,7 @@ The config automatically detects and optimizes rules for popular React framework
 
 - **Remix** (`@remix-run/dev`, `@remix-run/react`, etc.)
 - **React Router v7** (`@react-router/node`, `@react-router/react`, etc.)
-- **TanStack Router** (`@tanstack/react-router`, `@tanstack/start`)
+- **TanStack Router and Start** (`@tanstack/react-router`, `@tanstack/react-start`, `@tanstack/start`)
 - **Next.js** (when used with `nextjs: true`)
 
 Running `npx eslint` should prompt you to install the required dependencies, otherwise, you can install them manually:
@@ -715,6 +746,10 @@ Running `npx eslint` should prompt you to install the required dependencies, oth
 ```bash
 npm i -D @eslint-react/eslint-plugin eslint-plugin-react-refresh
 ```
+
+#### JSX Accessibility
+
+The optional `jsx: { a11y: true }` integration uses `eslint-plugin-jsx-a11y`. Version 6.10.2 passes this project's accessibility tests but declares ESLint support only through v9. npm can reject the installation with `ERESOLVE`. If your package manager enforces peer compatibility, leave this option off and omit the plugin until it supports ESLint 10, or stay on the v9 config if you require those checks.
 
 #### TanStack Router
 
@@ -729,10 +764,10 @@ export default setemiojo({
 })
 ```
 
-Running `npx eslint` should prompt you to install the required dependency, otherwise, you can install it manually:
+The wizard adds the router plugin with `--template tanstack`. If it detects a React project, it also adds both [React plugins](#react), even before the first install. For manual setup in a React app, install all three:
 
 ```bash
-npm i -D @tanstack/eslint-plugin-router
+npm i -D @tanstack/eslint-plugin-router @eslint-react/eslint-plugin eslint-plugin-react-refresh
 ```
 
 #### Next.js

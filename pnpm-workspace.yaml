@@ -56,6 +56,7 @@ catalogs:
     '@eslint/config-inspector': ^3.5.0
     '@types/eslint-plugin-jsx-a11y': ^6.10.1
     '@types/node': ^26.6.5
+    '@types/semver': ^7.8.0
     baseline-browser-mapping: ^2.11.31
     bumpp: ^12.3.0
     chokidar: ^6.0.0
@@ -63,7 +64,6 @@ catalogs:
     jiti: ^2.7.0
     lint-staged: ^17.6.0
     pnpm-workspace-yaml: ^1.9.1
-    semver: ^7.8.5
     simple-git-hooks: ^2.14.0
     skills-npm: ^4.1.0
     synckit: ^0.12.3
@@ -140,6 +140,7 @@ catalogs:
     globals: ^17.13.0
     local-pkg: ^1.2.1
     parse-gitignore: ^2.0.0
+    semver: ^7.8.5
     toml-eslint-parser: ^1.0.3
     vue-eslint-parser: ^10.4.1
     yaml-eslint-parser: ^2.1.0

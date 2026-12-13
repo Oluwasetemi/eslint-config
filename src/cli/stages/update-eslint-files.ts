@@ -65,7 +65,7 @@ export async function updateEslintFiles(result: PromptResult): Promise<void> {
 
   const eslintConfigContent: string = getEslintConfigContent(mainConfig, additionalConfig)
 
-  await fsp.writeFile(pathFlatConfig, eslintConfigContent)
+  await fsp.writeFile(pathFlatConfig, eslintConfigContent, { flag: 'wx' })
   p.log.success(c.green`Created ${configFileName}`)
 
   const files = fs.readdirSync(cwd)

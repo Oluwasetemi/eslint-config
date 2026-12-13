@@ -179,6 +179,9 @@ catalogs:
     '@types/node':
       specifier: ^26.6.5
       version: 26.6.5
+    '@types/semver':
+      specifier: ^7.8.0
+      version: 7.8.0
     baseline-browser-mapping:
       specifier: ^2.11.31
       version: 2.11.31
@@ -407,6 +410,9 @@ catalogs:
     parse-gitignore:
       specifier: ^2.0.0
       version: 2.0.0
+    semver:
+      specifier: ^7.8.5
+      version: 7.8.5
     toml-eslint-parser:
       specifier: ^1.0.3
       version: 1.0.3
@@ -520,6 +526,9 @@ importers:
       parse-gitignore:
         specifier: catalog:prod
         version: 2.0.0
+      semver:
+        specifier: catalog:prod
+        version: 7.8.5
       toml-eslint-parser:
         specifier: catalog:prod
         version: 1.0.3
@@ -569,6 +578,9 @@ importers:
       '@types/node':
         specifier: catalog:dev
         version: 26.6.5
+      '@types/semver':
+        specifier: catalog:dev
+        version: 7.8.0
       '@unocss/eslint-plugin':
         specifier: catalog:peer
         version: 66.11.0(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
@@ -2027,6 +2039,9 @@ packages:
 
   '@types/node@26.6.5':
     resolution: {integrity: sha512-uMzsv9stDdofIZBx4UGh4Z9ZgXnGC9seRDscilBcTHAeOFk67MZg/k9bWVfO+bk4qZmG+l52hRnLwUiH2LnJTg==}
+
+  '@types/semver@7.8.0':
+    resolution: {integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==}
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
@@ -5987,6 +6002,8 @@ snapshots:
   '@types/node@26.6.5':
     dependencies:
       undici-types: 8.9.0
+
+  '@types/semver@7.8.0': {}
 
   '@types/unist@3.0.3': {}
 

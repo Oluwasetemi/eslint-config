@@ -2,6 +2,7 @@ import type { OptionsFiles, OptionsReact, OptionsTypeScriptParserOptions, Option
 
 import { isPackageExists } from 'local-pkg'
 import { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_SRC, GLOB_TS, GLOB_TSX } from '../globs'
+import { TanStackReactPackages } from '../react-packages'
 
 import { ensurePackages, interopDefault } from '../utils'
 
@@ -63,7 +64,7 @@ export async function react(
   const isUsingRemix = RemixPackages.some(i => isPackageExists(i))
   const isUsingReactRouter = ReactRouterPackages.some(i => isPackageExists(i))
   const isUsingNext = NextJsPackages.some(i => isPackageExists(i))
-  const isUsingTanstack = ['@tanstack/react-router', '@tanstack/start'].some(i => isPackageExists(i))
+  const isUsingTanstack = TanStackReactPackages.some(i => isPackageExists(i))
 
   const plugins = pluginReact.configs.all.plugins!
 

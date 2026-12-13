@@ -42,6 +42,7 @@ import { e18e } from './configs/e18e'
 import { formatters } from './configs/formatters'
 import { regexp } from './configs/regexp'
 import { GLOB_MARKDOWN } from './globs'
+import { ReactPackages } from './react-packages'
 import { interopDefault, isInEditorEnv } from './utils'
 
 const flatConfigProps = [
@@ -59,13 +60,6 @@ const VuePackages = [
   'nuxt',
   'vitepress',
   '@slidev/cli',
-]
-
-const ReactPackages = [
-  'react',
-  'react-dom',
-  '@tanstack/react-router',
-  '@tanstack/start',
 ]
 
 export const defaultPluginRenaming = {

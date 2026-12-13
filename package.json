@@ -3,7 +3,7 @@
   "type": "module",
   "version": "10.0.0",
   "packageManager": "pnpm@12.15.0",
-  "description": "Oluwasetemi's ESLint config",
+  "description": "Oluwasetemi's ESLint flat config with auto-fixing for JavaScript, TypeScript, React, TanStack Router and Vue",
   "author": "Oluwasetemi Ojo <setemiojo@gmail.com> (https://github.com/oluwasetemi/)",
   "license": "MIT",
   "homepage": "https://github.com/Oluwasetemi/eslint-config",
@@ -15,7 +15,15 @@
     "url": "https://github.com/Oluwasetemi/eslint-config/issues"
   },
   "keywords": [
-    "eslint-config"
+    "eslint",
+    "eslint-config",
+    "flat-config",
+    "formatting",
+    "javascript",
+    "react",
+    "tanstack-router",
+    "typescript",
+    "vue"
   ],
   "exports": {
     ".": "./dist/index.mjs",
@@ -28,6 +36,9 @@
     "bin",
     "dist"
   ],
+  "engines": {
+    "node": "^22.22.2 || >=24.15.0"
+  },
   "publishConfig": {
     "access": "public"
   },
@@ -172,6 +183,7 @@
     "globals": "catalog:prod",
     "local-pkg": "catalog:prod",
     "parse-gitignore": "catalog:prod",
+    "semver": "catalog:prod",
     "toml-eslint-parser": "catalog:prod",
     "vue-eslint-parser": "catalog:prod",
     "yaml-eslint-parser": "catalog:prod"
@@ -190,6 +202,7 @@
     "@tanstack/eslint-plugin-router": "catalog:peer",
     "@types/eslint-plugin-jsx-a11y": "catalog:dev",
     "@types/node": "catalog:dev",
+    "@types/semver": "catalog:dev",
     "@unocss/eslint-plugin": "catalog:peer",
     "astro-eslint-parser": "catalog:peer",
     "baseline-browser-mapping": "catalog:dev",
@@ -232,7 +245,7 @@
     "@typescript-eslint/utils": "catalog:peer",
     "chokidar": "catalog:dev",
     "eslint": "catalog:peer",
-    "semver": "catalog:dev",
+    "semver": "catalog:prod",
     "synckit": "catalog:dev",
     "tsx": "catalog:dev"
   },
