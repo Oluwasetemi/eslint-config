@@ -16,13 +16,19 @@ export function isGitClean(): boolean {
 
 export function getEslintConfigContent(
   mainConfig: string,
-  additionalConfigs?: string[],
+  additionalConfigs: string[] = [],
 ): string {
+  const options = mainConfig || additionalConfigs.length
+    ? `{\n${mainConfig}\n}`
+    : ''
+
+  const configs = additionalConfigs
+    .map(config => `, {\n${config}\n}`)
+    .join('')
+
   return `
 import setemiojo from '@setemiojo/eslint-config'
 
-export default setemiojo({
-${mainConfig}
-}${additionalConfigs?.map(config => `,{\n${config}\n}`)})
+export default setemiojo(${options}${configs})
 `.trimStart()
 }
