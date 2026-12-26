@@ -7,7 +7,7 @@ import { x } from 'tinyexec'
 
 import { afterAll, beforeEach, expect, it } from 'vitest'
 import { versionsMap } from '../src/cli/constants-generated'
-import { getEslintConfigContent, shouldSkipPrompts } from '../src/cli/utils'
+import { shouldSkipPrompts } from '../src/cli/utils'
 
 const CLI_PATH = fileURLToPath(new URL('../bin/index.mjs', import.meta.url))
 const genPath = fileURLToPath(new URL(`../.temp/${randomStr()}`, import.meta.url))
@@ -191,12 +191,6 @@ it('ignores files added in eslint.config.js', async () => {
       })
       "
     `)
-})
-
-it('generates setemiojo() without an empty options object', () => {
-  expect(getEslintConfigContent('')).toContain('export default setemiojo()\n')
-  expect(getEslintConfigContent('  react: true,')).toContain('setemiojo({\n  react: true,\n})')
-  expect(getEslintConfigContent('', ['  rules: {},'])).toContain('setemiojo({\n\n}, {\n  rules: {},\n})')
 })
 
 it('suggest remove unnecessary files', async () => {

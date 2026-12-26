@@ -1,7 +1,7 @@
 {
   "name": "@setemiojo/eslint-config",
   "type": "module",
-  "version": "10.0.1",
+  "version": "10.0.0",
   "packageManager": "pnpm@12.15.0",
   "description": "Oluwasetemi's ESLint flat config with auto-fixing for JavaScript, TypeScript, React, TanStack Router and Vue",
   "author": "Oluwasetemi Ojo <setemiojo@gmail.com> (https://github.com/oluwasetemi/)",
